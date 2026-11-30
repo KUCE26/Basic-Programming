@@ -42,6 +42,8 @@
       try { window.localStorage.removeItem(PKEY); window.localStorage.removeItem(CKEY); } catch (e) { /* 무시 */ }
     },
     escapeHtml: escapeHtml,
+    /* 옛 문제 id → 새 문제 id (실습 화면이 옛 세트 주소를 옮길 때 씀) */
+    moved: MOVED,
     /* 세트별 통과 문제 수 */
     setStats: function (set, progress) {
       var pass = 0, tried = 0;
