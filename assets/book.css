@@ -1,4 +1,4 @@
-/* KUCE26 book.css v1.0.0 — 정본: claude/design-spec.md
+/* KUCE26 book.css v1.0.1 — 정본: claude/design-spec.md
    책 양식 공통 CSS. 두 틀: 목차 펼침면(.bk-spread) · 본문 한 쪽(.bk-sheet). 바탕은 책장(kuce26.github.io)과 같은 어두운 벽.
    - 사이트마다 assets/book.css 로 같은 사본을 두고, site.css(·app.css) 다음에 불러온다. 다른 저장소 URL로 불러오지 않는다.
    - 색은 아래 :root 토큰으로만 쓴다. 새 클래스는 bk- 접두사. 사이트 전용 규칙은 각 사이트의 site.css·app.css 에 둔다.
@@ -362,7 +362,7 @@ body.bk-desk::before {
 .bk-tabs > a:hover { transform: translateY(2px); color: var(--lv-fill-ink); box-shadow: inset 0 -10px 10px -8px var(--board-edge); }
 .bk-tabs > a > span { font-size: 11px; font-weight: 800; letter-spacing: .16em; color: inherit; }
 .bk-tabs > a > b { font-family: var(--serif); font-size: 17px; font-weight: 700; letter-spacing: -0.01em; color: inherit; }
-.bk-tabs > a > small { font-size: 12px; font-weight: 600; color: inherit; opacity: .85; }
+.bk-tabs > a > small { font-size: 12px; font-weight: 600; color: inherit; }
 .bk-tabs > a[aria-current="page"] {
   transform: none;
   background: var(--paper);

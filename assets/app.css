@@ -185,7 +185,7 @@ body.ide { min-height: 100vh; min-height: 100svh; display: flex; flex-direction:
 .roadlist input:checked ~ .nm { color: var(--muted); text-decoration: line-through; }
 @media (max-width: 720px) { .tracks { grid-template-columns: 1fr; } .tracks a { flex-direction: row; align-items: baseline; gap: 10px; } }
 
-/* ═══ 책 양식 (book.css v1.0.0 기준 · 색은 book.css 토큰으로만) ═══ */
+/* ═══ 책 양식 (book.css v1.0.1 기준 · 색은 book.css 토큰으로만) ═══ */
 /* 목차 펼침면: 세트 카드 → 오른쪽 면의 목차 줄 (마크업은 index.js 그대로, CSS만) */
 .bk-leaf .setgrid { display: block; margin: -6px 0 0; }
 .bk-leaf .setcard {
