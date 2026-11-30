@@ -363,3 +363,5 @@ body.ide { min-height: 100vh; min-height: 100svh; display: flex; flex-direction:
 @media print {
   .bk-desk .pane-q .q-nav { background: none; }
 }
+/* 화면 맞춤(book.css v1.2.0): 목차 면의 세트 줄을 조금 촘촘히 */
+.bk-fit .bk-leaf .setcard { padding-top: 9px; padding-bottom: 10px; }
