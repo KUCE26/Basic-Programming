@@ -19,10 +19,24 @@
 
   /* ── 주소 → 세트·문제 ── */
   var qs = new URLSearchParams(location.search);
+  /* 세트는 목록 순서가 아니라 세트 번호(n)로 찾는다 — 번호가 1~12, 16처럼 건너뛰기 때문 */
+  function setByN(n) {
+    for (var i = 0; i < D.sets.length; i++) if (D.sets[i].n === n) return D.sets[i];
+    return null;
+  }
   var setNo = parseInt(qs.get('set'), 10);
-  if (!(setNo >= 1 && setNo <= D.sets.length)) setNo = 1;
-  var S = D.sets[setNo - 1];
   var qNo = parseInt(qs.get('q'), 10);
+  var S = setByN(setNo);
+  if (!S) {
+    /* 2026-11-24에 합친 옛 세트(set13~15·17~19) 주소는 옮겨 간 세트·번호로 연다 */
+    var to = BP.moved && BP.moved['s' + setNo + 'q' + (qNo >= 1 ? qNo : 1)];
+    var mv = to && /^s(\d+)q(\d+)$/.exec(to);
+    if (mv) {
+      setNo = +mv[1]; qNo = +mv[2]; S = setByN(setNo);
+      try { history.replaceState(null, '', 'practice.html?set=' + setNo + '&q=' + qNo + location.hash); } catch (e) { /* 주소만 못 바꿔도 화면은 그대로 */ }
+    }
+  }
+  if (!S) { S = D.sets[0]; setNo = S.n; }
   if (!(qNo >= 1 && qNo <= S.problems.length)) qNo = 1;
   var Q = S.problems[qNo - 1];
   var LANG = S.lang || 'python';
@@ -57,7 +71,7 @@
     var tabs = document.querySelectorAll('#set-tabs a[data-set]');
     for (var i = 0; i < tabs.length; i++) {
       var n = parseInt(tabs[i].getAttribute('data-set'), 10);
-      var set = D.sets[n - 1];
+      var set = setByN(n);
       if (!set) { tabs[i].hidden = true; continue; }
       tabs[i].setAttribute('data-level', set.level || 0);
       var st = BP.setStats(set, progress);
