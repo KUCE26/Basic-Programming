@@ -360,3 +360,6 @@ body.ide { min-height: 100vh; min-height: 100svh; display: flex; flex-direction:
 @media (max-width: 560px) {
   .bk-tabs.ide-sets > a { padding-left: 10px; padding-right: 10px; }
 }
+@media print {
+  .bk-desk .pane-q .q-nav { background: none; }
+}
