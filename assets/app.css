@@ -326,6 +326,16 @@ body.ide { min-height: 100vh; min-height: 100svh; display: flex; flex-direction:
 .bk-desk .gcase.ok .res { color: var(--paper); }
 .bk-desk .gcase pre .dl.diff, .bk-desk .gcase pre .dl.miss { background: var(--bad-wash); color: var(--bad); }
 .bk-desk .g-tip { color: var(--paper-sub); }
+/* 편집기: 밝은 종이 — Ace dawn(같은 cdnjs ace 1.36.2) + 실행 결과·입력 칸 */
+.bk-desk .editor.ace_editor { background: var(--paper-box); color: var(--paper-ink); }
+.bk-desk .editor .ace_gutter { background: var(--paper-well); color: var(--paper-label); }
+.bk-desk .editor .ace_gutter-active-line { background: var(--paper-hover); }
+.bk-desk .editor .ace_marker-layer .ace_active-line { background: var(--paper-hover); }
+.bk-desk .console, .bk-desk .stdin { border-color: var(--paper-rule); background: var(--paper-well); color: var(--paper-ink); }
+.bk-desk .console .meta { color: var(--paper-sub); }
+.bk-desk .console .err { color: var(--bad); }
+.bk-desk .console.timeout { border-color: var(--bad); }
+.bk-desk .stdin:focus { border-color: var(--paper-mark); }
 .bk-desk.ide > .bk-caption { margin-top: 18px; }
 @media (max-width: 900px) {
   .ide-main.bk-book { grid-template-columns: minmax(0, 1fr); }
