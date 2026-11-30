@@ -262,6 +262,8 @@ body.ide { min-height: 100vh; min-height: 100svh; display: flex; flex-direction:
 /* 실습: 펼친 책 한 벌 — 왼쪽 면 문제, 오른쪽 면 연습장 */
 .bk-room-wide .bk-spread { width: min(1400px, 100%); }
 .bk-room-wide .bk-tabs { padding: 0 22px; }
+/* 세트 탭이 많아도 두 줄로 접지 않고 탭 막대 안에서 가로로 넘긴다(.bk-tabs 의 overflow-x: auto) */
+.bk-tabs.ide-sets { flex-wrap: nowrap; }
 .ide-main.bk-book { width: auto; margin: 0; padding: 8px 10px; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0; align-items: start; }
 .ide-main.bk-book::after { display: none; }
 /* 왼쪽 면의 종이는 줄 높이만큼 깔고, 문제 면(.pane-q)은 그 위에서 sticky 로 따라온다 */
@@ -347,4 +349,7 @@ body.ide { min-height: 100vh; min-height: 100svh; display: flex; flex-direction:
 }
 @media (max-width: 760px) {
   .bk-desk .pane-q .qbar, .bk-desk .pane-q .q-head, .bk-desk .pane-q .q-body, .bk-desk .q-nav { padding-left: 16px; padding-right: 16px; }
+}
+@media (max-width: 560px) {
+  .bk-tabs.ide-sets > a { padding-left: 10px; padding-right: 10px; }
 }
