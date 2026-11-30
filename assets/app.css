@@ -253,7 +253,7 @@ body.ide { min-height: 100vh; min-height: 100svh; display: flex; flex-direction:
   .bk-leaf .setcard .sc-foot { justify-content: space-between; margin-top: 4px; }
 }
 @media (max-width: 760px) {
-  .bk-leaf .setcard { grid-template-columns: 40px minmax(0, 1fr) auto; gap: 2px 10px; padding-left: 2px; padding-right: 2px; }
+  .bk-leaf .setcard { grid-template-columns: minmax(40px, max-content) minmax(0, 1fr) auto; gap: 2px 10px; padding-left: 2px; padding-right: 2px; }
   .bk-leaf .setcard:hover { padding-left: 8px; }
   .bk-leaf .setcard .sc-h .pno { font-size: 17px; }
   .bk-tabs.tracks a { min-width: 0; flex: 1 1 0; }
