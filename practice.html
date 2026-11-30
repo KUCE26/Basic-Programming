@@ -9,37 +9,44 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-  <link rel="stylesheet" href="assets/site.css?v=1795519962">
-  <link rel="stylesheet" href="assets/app.css?v=1795519962">
+  <link rel="stylesheet" href="assets/site.css?v=1796056486">
+  <link rel="stylesheet" href="assets/app.css?v=1796056486">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
+  <link rel="stylesheet" href="assets/book.css?v=1796056486">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.36.2/ace.js" crossorigin="anonymous"></script>
-  <script defer src="assets/problems.js?v=1795519962"></script>
-  <script defer src="assets/common.js?v=1795519962"></script>
-  <script defer src="assets/practice.js?v=1795519962"></script>
+  <script defer src="assets/problems.js?v=1796056486"></script>
+  <script defer src="assets/common.js?v=1796056486"></script>
+  <script defer src="assets/practice.js?v=1796056486"></script>
 </head>
-<body class="ide">
-  <header class="top wrap ide-top">
-    <a class="brand" href="index.html">
-      <img src="assets/img/ku-emblem.webp" alt="" width="164" height="220">
-      <span><b>기초프로그래밍</b>모의테스트</span>
-    </a>
-    <nav class="levels sets ide-sets" id="set-tabs" aria-label="문제 세트"></nav>
+<body class="ide bk-desk">
+  <header class="top bk-bar ide-top">
+    <nav class="bk-crumbs" aria-label="위치">
+      <a class="bk-home" href="/"><span class="bk-home-k">KUCE26 </span>서가</a>
+      <span class="bk-sep" aria-hidden="true">›</span>
+      <a class="brand" href="index.html"><span><b>기초프로그래밍</b>모의테스트</span></a>
+    </nav>
     <nav class="top-links" aria-label="페이지">
       <a href="index.html">대시보드</a>
     </nav>
   </header>
 
-  <div class="wrap qbar">
-    <nav class="qnums" id="qnums" aria-label="문제 번호"></nav>
-    <div class="progress" aria-live="polite">
-      <span class="bar" aria-hidden="true"><i class="ok" id="bar-ok"></i><i class="retry" id="bar-retry"></i></span>
-      <span>통과 <b id="p-ok">0</b> / <span id="p-total">10</span><span id="p-score-wrap"> · <b id="p-score">0</b>점</span></span>
-    </div>
-  </div>
+  <div class="bk-room bk-room-wide">
+  <div class="bk-spread" data-book="bp">
+  <nav class="levels sets ide-sets bk-tabs bk-tabs-start" id="set-tabs" aria-label="문제 세트"></nav>
 
-  <main class="wrap ide-main" id="ide">
+  <main class="ide-main bk-book" id="ide">
     <noscript><p>실습 환경을 쓰려면 JavaScript를 켜 주세요.</p></noscript>
 
-    <section class="pane pane-q" aria-labelledby="q-title">
+    <section class="pane pane-q bk-leaf bk-leaf-l bk-paper" aria-labelledby="q-title">
+      <div class="qbar">
+        <nav class="qnums" id="qnums" aria-label="문제 번호"></nav>
+        <div class="progress" aria-live="polite">
+          <span class="bar" aria-hidden="true"><i class="ok" id="bar-ok"></i><i class="retry" id="bar-retry"></i></span>
+          <span>통과 <b id="p-ok">0</b> / <span id="p-total">10</span><span id="p-score-wrap"> · <b id="p-score">0</b>점</span></span>
+        </div>
+      </div>
       <div class="q-head">
         <span class="pno" id="q-no">1</span>
         <h1 id="q-title">문제</h1>
@@ -55,7 +62,7 @@
       </nav>
     </section>
 
-    <section class="pane pane-ed" aria-label="코드 작성">
+    <section class="pane pane-ed bk-leaf bk-leaf-r bk-paper" aria-label="코드 작성">
       <div class="ed-head">
         <span class="file"><i aria-hidden="true"></i>main.py</span>
         <span class="pystat" id="pystat"><span class="dot"></span>Python 준비 중…</span>
@@ -91,8 +98,10 @@
       </div>
     </section>
   </main>
+  </div>
+  </div>
 
-  <footer class="foot">
+  <footer class="foot bk-caption">
     Python은 내 브라우저 안에서 실행돼요(Pyodide · CPython 3.12). C·C++은 실행 버튼을 누를 때 코드와 입력을 <a href="https://godbolt.org" rel="noopener">Compiler Explorer</a>(godbolt.org)로 보내 gcc로 컴파일한 결과를 받아요. 코드와 채점 기록은 이 브라우저에만 저장돼요. · <a href="index.html">대시보드</a>
   </footer>
 </body>
