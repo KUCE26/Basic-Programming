@@ -138,7 +138,7 @@
   if (window.ace) {
     ace.config.set('basePath', 'https://cdnjs.cloudflare.com/ajax/libs/ace/1.36.2/');
     editor = ace.edit('editor', {
-      mode: LANG === 'python' ? 'ace/mode/python' : CE[LANG].mode, theme: 'ace/theme/tomorrow_night_eighties',
+      mode: LANG === 'python' ? 'ace/mode/python' : CE[LANG].mode, theme: 'ace/theme/dawn',
       fontSize: 14, tabSize: 4, useSoftTabs: true, showPrintMargin: false, wrap: true,
       highlightActiveLine: true, displayIndentGuides: true
     });
