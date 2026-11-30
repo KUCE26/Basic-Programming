@@ -184,3 +184,77 @@ body.ide { min-height: 100vh; min-height: 100svh; display: flex; flex-direction:
 .roadlist .dl { margin-left: auto; font-size: 11.5px; font-weight: 700; color: var(--muted); }
 .roadlist input:checked ~ .nm { color: var(--muted); text-decoration: line-through; }
 @media (max-width: 720px) { .tracks { grid-template-columns: 1fr; } .tracks a { flex-direction: row; align-items: baseline; gap: 10px; } }
+
+/* ═══ 책 양식 (book.css v1.0.0 기준 · 색은 book.css 토큰으로만) ═══ */
+/* 목차 펼침면: 세트 카드 → 오른쪽 면의 목차 줄 (마크업은 index.js 그대로, CSS만) */
+.bk-leaf .setgrid { display: block; margin: -6px 0 0; }
+.bk-leaf .setcard {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  grid-template-areas: "no title lv" "no sub sub" "no bar foot";
+  align-items: center;
+  gap: 2px 14px;
+  min-width: 0;
+  padding: 12px 4px 13px;
+  border: 0;
+  border-bottom: 1px dotted var(--paper-dot);
+  border-radius: 0;
+  background: var(--clear);
+  box-shadow: none;
+  color: var(--paper-ink);
+  transform: none;
+  transition: background .2s ease, padding-left .25s ease;
+}
+.bk-leaf .setcard:hover { transform: none; background: var(--paper-hover); padding-left: 14px; }
+.bk-leaf .setcard:focus-visible { outline: 2px solid var(--paper-mark); outline-offset: 2px; }
+.bk-leaf .setcard .sc-h { display: contents; }
+.bk-leaf .setcard .sc-h .pno { grid-area: no; align-self: start; justify-self: start; min-width: 0; padding: 0; clip-path: none; background: none; color: var(--lv-ink); font-family: var(--serif); font-size: 19px; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+.bk-leaf .setcard h3 { grid-area: title; margin: 0; font-size: 16px; font-weight: 700; line-height: 1.35; letter-spacing: 0; }
+.bk-leaf .setcard .sc-h .tag.lv { grid-area: lv; justify-self: end; margin: 0; }
+.bk-leaf .setcard p { grid-area: sub; font-size: 12.5px; line-height: 1.5; color: var(--paper-sub); }
+.bk-leaf .setcard .sc-q { display: none; }
+.bk-leaf .setcard .sc-bar { grid-area: bar; height: 3px; margin-top: 7px; border-radius: 2px; background: var(--paper-well); }
+.bk-leaf .setcard .sc-bar .ok { background: var(--ok); }
+.bk-leaf .setcard .sc-bar .retry { background: var(--retry); }
+.bk-leaf .setcard .sc-foot { grid-area: foot; justify-content: flex-end; gap: 12px; margin-top: 6px; font-size: 12px; color: var(--paper-sub); white-space: nowrap; }
+.bk-leaf .setcard .sc-foot b { color: var(--paper-ink); }
+.bk-leaf .setcard .sc-foot span + span { color: var(--paper-ink); font-weight: 600; }
+.bk-leaf .setcard.outside { opacity: 1; border-style: none none dotted; box-shadow: none; }
+.bk-leaf .setcard.outside h3, .bk-leaf .setcard.outside .pno { color: var(--paper-label); }
+.bk-leaf .toolnote { color: var(--paper-sub); }
+
+/* 색인 탭: 트랙 (중간 · 기말 · 코테) */
+.bk-tabs.tracks { display: flex; grid-template-columns: none; padding-top: 0; }
+.bk-tabs.tracks a { min-width: 158px; }
+.bk-tabs.tracks a .tk, .bk-tabs.tracks a b, .bk-tabs.tracks a small { color: inherit; }
+.bk-tabs.tracks a[aria-current="page"] .tk { color: var(--lv-ink); }
+.bk-tabs.tracks a[aria-current="page"] small { color: var(--paper-sub); }
+
+/* 일러두기: 안내 카드 → 본문 한 쪽의 절 */
+.bk-sheet .howto { margin: 0; }
+.bk-sheet .howto .card { padding: 22px 0 20px; border: 0; border-bottom: 1px solid var(--paper-rule); border-radius: 0; background: none; box-shadow: none; }
+.bk-sheet .howto .card:last-child { border-bottom: 0; }
+.bk-sheet .howto .card h3 { font-family: var(--serif); font-size: 19px; font-weight: 700; color: var(--paper-ink); }
+.bk-sheet .howto .card p, .bk-sheet .howto .card li { font-size: 15px; line-height: 1.75; color: var(--paper-desc); }
+.bk-sheet .howto .card b { color: var(--paper-ink); }
+.bk-sheet .howto .card li::marker { color: var(--paper-mark); font-weight: 700; }
+.bk-paper .howto .card code, .bk-paper .q-body code, .bk-paper .sol-h code, .bk-paper .in-note code { background: var(--paper-well); color: var(--paper-ink); }
+.bk-sheet .slotlist { color: var(--paper-desc); }
+.bk-sheet .slotlist li b { color: var(--paper-mark); }
+.bk-sheet .road-sum { color: var(--paper-desc); }
+.bk-sheet .stage { border-color: var(--paper-rule); border-radius: 3px; background: var(--paper-box); }
+.bk-sheet .stage summary { color: var(--paper-ink); }
+.bk-sheet .roadlist label { color: var(--paper-desc); }
+.bk-sheet .roadlist label:hover { background: var(--paper-hover); }
+.bk-sheet .roadlist .num { color: var(--paper-gold); }
+.bk-sheet .roadlist input { accent-color: var(--ok); }
+@media (max-width: 1180px) {
+  .bk-leaf .setcard { grid-template-areas: "no title lv" "no sub sub" "no bar bar" "no foot foot"; }
+  .bk-leaf .setcard .sc-foot { justify-content: space-between; margin-top: 4px; }
+}
+@media (max-width: 760px) {
+  .bk-leaf .setcard { grid-template-columns: 40px minmax(0, 1fr) auto; gap: 2px 10px; padding-left: 2px; padding-right: 2px; }
+  .bk-leaf .setcard:hover { padding-left: 8px; }
+  .bk-leaf .setcard .sc-h .pno { font-size: 17px; }
+  .bk-tabs.tracks a { min-width: 0; flex: 1 1 0; }
+}
