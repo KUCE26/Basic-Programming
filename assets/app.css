@@ -258,6 +258,10 @@ body.ide { min-height: 100vh; min-height: 100svh; display: flex; flex-direction:
   .bk-leaf .setcard .sc-h .pno { font-size: 17px; }
   .bk-tabs.tracks a { min-width: 0; flex: 1 1 0; }
 }
+@media (max-width: 560px) {
+  .bk-tabs.tracks > a { padding-left: 10px; padding-right: 10px; }
+  .bk-tabs.tracks > a > b { font-size: 15px; }
+}
 
 /* 실습: 펼친 책 한 벌 — 왼쪽 면 문제, 오른쪽 면 연습장 */
 .bk-room-wide .bk-spread { width: min(1400px, 100%); }
