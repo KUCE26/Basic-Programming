@@ -736,5 +736,121 @@
     "잘못된 선택입니다."
    ]
   ]
+ },
+ "27": {
+  "title": "애벌레의 포인터 수수께끼",
+  "cases": [
+   [
+    "10 20 30 40 50 60 70 80\n4\na c b d\n",
+    "a: 10\nc: 21\nb: 30\nd: 30\n10 21 31 40 50 60 70 80\np 위치: 인덱스 2"
+   ],
+   [
+    "5 5 5 5 5 5 5 5\n5\nb b b e f\n",
+    "b: 5\nb: 5\nb: 5\ne: 5\nf: 5\n5 5 5 5 5 5 5 5\np 위치: 인덱스 1"
+   ],
+   [
+    "1 2 3 4 5 6 7 8\n7\na a a a a a a\n",
+    "a: 1\na: 2\na: 3\na: 4\na: 5\na: 6\na: 7\n1 2 3 4 5 6 7 8\np 위치: 인덱스 7"
+   ],
+   [
+    "-5 0 5 10 15 20 25 30\n10\nb b d d c c e f d d\n",
+    "b: 0\nb: 5\nd: 5\nd: 6\nc: 8\nc: 9\ne: 9\nf: -5\nd: -5\nd: -4\n-3 0 9 10 15 20 25 30\np 위치: 인덱스 0"
+   ],
+   [
+    "9 9 9 9 9 9 9 9\n6\nb b b b b b\n",
+    "b: 9\nb: 9\nb: 9\nb: 9\nb: 9\nb: 9\n9 9 9 9 9 9 9 9\np 위치: 인덱스 6"
+   ],
+   [
+    "0 1 2 3 4 5 6 7\n7\nb c a d e f c\n",
+    "b: 1\nc: 2\na: 2\nd: 2\ne: 3\nf: 0\nc: 1\n1 2 3 3 4 5 6 7\np 위치: 인덱스 0"
+   ]
+  ]
+ },
+ "28": {
+  "title": "이름표 바꿔치기",
+  "cases": [
+   [
+    "3\nred\ngreen\nblue\n2\nS 0 1\nT 0 2\n",
+    "a: blue green red\nb: green blue red\n제자리 포인터: 1개"
+   ],
+   [
+    "2\nx\ny\n3\nT 0 0\nS 1 1\nT 0 1\n",
+    "a: y x\nb: y x\n제자리 포인터: 2개"
+   ],
+   [
+    "2\nab\ncd\n1\nT 0 1\n",
+    "a: cd ab\nb: cd ab\n제자리 포인터: 2개"
+   ],
+   [
+    "3\nx\ny\nz\n4\nS 0 1\nS 0 1\nT 0 2\nT 2 0\n",
+    "a: x y z\nb: x y z\n제자리 포인터: 3개"
+   ],
+   [
+    "5\none\ntwo\nthree\nfour\nfive\n6\nS 0 4\nT 1 3\nS 2 2\nT 0 4\nS 1 3\nT 2 2\n",
+    "a: five four three two one\nb: one two three four five\n제자리 포인터: 1개"
+   ],
+   [
+    "4\nsun\nmoon\nstar\nsky\n5\nS 0 1\nS 1 2\nT 0 1\nS 3 0\nT 2 3\n",
+    "a: moon sun sky star\nb: star sky moon sun\n제자리 포인터: 0개"
+   ]
+  ]
+ },
+ "29": {
+  "title": "복사된 카드 묶음",
+  "cases": [
+   [
+    "rose 1 2 3 4\n3\nB 0 9\nA 3 10\nN X\n",
+    "a: rose 1 2 3 10\nb: Xose 9 2 3 4\n합계가 큰 쪽: b"
+   ],
+   [
+    "king 5 5 5 5\n2\nB 1 0\nS\n",
+    "a: king 5 5 5 5\nb: king 5 5 5 5\n합계가 큰 쪽: 같음"
+   ],
+   [
+    "ace 10 20 30 40\n0\n",
+    "a: ace 10 20 30 40\nb: ace 10 20 30 40\n합계가 큰 쪽: 같음"
+   ],
+   [
+    "joker -5 0 5 -10\n4\nA 0 50\nN Z\nT\nB 2 -100\n",
+    "a: Zoker -5 0 5 -10\nb: Zoker -5 0 -100 -10\n합계가 큰 쪽: a"
+   ],
+   [
+    "heart 1 1 1 1\n5\nB 0 7\nA 1 8\nS\nA 2 -3\nN Q\n",
+    "a: heart 1 8 -3 1\nb: Qeart 1 8 1 1\n합계가 큰 쪽: b"
+   ],
+   [
+    "spade 9 8 7 6\n6\nB 0 1\nB 3 1\nT\nN Y\nA 0 100\nS\n",
+    "a: spade 100 8 7 1\nb: spade 100 8 7 1\n합계가 큰 쪽: 같음"
+   ]
+  ]
+ },
+ "30": {
+  "title": "정원 파티의 도착 순서",
+  "cases": [
+   [
+    "Alice 9:05 80\nBob 8:30 70\nCarol 9:05 95\n",
+    "1등: Bob (08:30, 70점)\n2등: Carol (09:05, 95점)\n3등: Alice (09:05, 80점)"
+   ],
+   [
+    "Zed 10:00 50\nYan 10:00 50\nXia 10:00 50\n",
+    "1등: Xia (10:00, 50점)\n2등: Yan (10:00, 50점)\n3등: Zed (10:00, 50점)"
+   ],
+   [
+    "A 9:59 10\nB 10:00 99\nC 10:01 100\n",
+    "1등: A (09:59, 10점)\n2등: B (10:00, 99점)\n3등: C (10:01, 100점)"
+   ],
+   [
+    "C 23:59 1\nB 0:00 2\nA 12:30 3\n",
+    "1등: B (00:00, 2점)\n2등: A (12:30, 3점)\n3등: C (23:59, 1점)"
+   ],
+   [
+    "P 7:07 60\nQ 7:07 60\nR 7:06 0\n",
+    "1등: R (07:06, 0점)\n2등: P (07:07, 60점)\n3등: Q (07:07, 60점)"
+   ],
+   [
+    "M 8:00 90\nN 8:00 95\nO 8:00 95\n",
+    "1등: N (08:00, 95점)\n2등: O (08:00, 95점)\n3등: M (08:00, 90점)"
+   ]
+  ]
  }
 }
