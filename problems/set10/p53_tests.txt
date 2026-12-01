@@ -1,0 +1,14 @@
+Cheshire 90 7.5
+Tom 85 9.0
+=====
+Minky 60 4.2
+Pinky 60 4.8
+=====
+Same 70 5.5
+Twin 70 5.5
+=====
+Big 150 30.0
+Small 20 1.5
+=====
+Alpha 100 12.3
+Beta 100 12.1

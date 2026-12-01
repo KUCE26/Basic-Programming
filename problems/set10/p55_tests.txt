@@ -1,0 +1,11 @@
+hello
+=====
+level
+=====
+a
+=====
+rhythm
+=====
+aeiou
+=====
+abcdefghijklmnopqrstuvwxyzabcd
