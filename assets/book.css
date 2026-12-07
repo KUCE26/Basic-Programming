@@ -664,6 +664,7 @@ body.bk-desk::before {
 .bk-paper .cmp-table th { color: var(--paper-label); border-bottom-color: var(--paper-rule-strong); }
 .bk-paper .cmp-table td { color: var(--paper-desc); }
 .bk-paper .cmp-table caption { font-family: var(--serif); color: var(--paper-ink); }
+.bk-paper .cmp-lead { color: var(--paper-desc); }   /* 모의고사 「출제 구성」 안내 문단 */
 
 /* 코드 · 수식 */
 .bk-paper code { color: var(--paper-ink); }
