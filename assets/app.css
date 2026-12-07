@@ -239,7 +239,7 @@ body.ide { min-height: 100vh; min-height: 100svh; display: flex; flex-direction:
 .bk-sheet .howto .card p, .bk-sheet .howto .card li { font-size: 15px; line-height: 1.75; color: var(--paper-desc); }
 .bk-sheet .howto .card b { color: var(--paper-ink); }
 .bk-sheet .howto .card li::marker { color: var(--paper-label); font-weight: 700; }
-.bk-paper .howto .card code, .bk-paper .q-body code, .bk-paper .sol-h code, .bk-paper .in-note code { background: var(--paper-well); color: var(--paper-ink); }
+.bk-paper .howto .card code, .bk-paper .q-body code, .bk-paper .sol-h code, .bk-paper .in-note code { border-radius: var(--r); background: var(--paper-well); color: var(--paper-ink); }
 .bk-sheet .slotlist { color: var(--paper-desc); }
 .bk-sheet .slotlist li b { font-family: var(--serif); color: var(--paper-ink); }
 .bk-sheet .road-sum { color: var(--paper-desc); }
