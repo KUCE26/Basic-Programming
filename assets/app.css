@@ -349,7 +349,7 @@ body.ide { min-height: 100vh; min-height: 100svh; display: flex; flex-direction:
 .bk-desk .g-tip { color: var(--paper-sub); }
 /* 편집기: 밝은 종이 — Ace dawn(같은 cdnjs ace 1.36.2) + 실행 결과·입력 칸 */
 .bk-desk .editor.ace_editor { background: var(--paper-box); color: var(--paper-ink); }
-.bk-desk .editor .ace_gutter { background: var(--paper-well); color: var(--paper-label); }
+.bk-desk .editor .ace_gutter { background: var(--paper-well); color: var(--paper-sub); }
 .bk-desk .editor .ace_gutter-active-line { background: var(--paper-hover); }
 .bk-desk .editor .ace_marker-layer .ace_active-line { background: var(--paper-hover); }
 .bk-desk .console, .bk-desk .stdin { border-color: var(--paper-rule); border-radius: var(--r); background: var(--paper-well); color: var(--paper-ink); }
