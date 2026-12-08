@@ -1,0 +1,15 @@
+Alice 80
+Bob 95
+Carol 70
+=====
+Dan 60
+Eve 60
+Fay 60
+=====
+Gus 100
+Hal 0
+Ida 100
+=====
+Jay 0
+Kim 0
+Lee 1

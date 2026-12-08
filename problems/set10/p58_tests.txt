@@ -1,0 +1,14 @@
+Alice 12 50
+Bob 9 40
+=====
+Knight 50 10
+Slime 1 100
+=====
+Rat 3 5
+Cat 4 5
+=====
+Weak 1 5
+Strong 10 100
+=====
+Tank 1 100
+Bee 50 1

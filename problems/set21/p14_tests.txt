@@ -1,0 +1,11 @@
+silver
+=====
+gold
+=====
+iron
+=====
+Gold
+=====
+golden
+=====
+goldgold

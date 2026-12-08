@@ -21,6 +21,9 @@ def examples(md):
 def check_set(n):
     d = os.path.join(BASE, f"set{n}")
     lang = set_lang(n)
+    mp = os.path.join(d, "meta.json")
+    # 원본 실습 세트(set20)처럼 meta.json 에 allow_modules 가 있는 세트만 import·try·class 검사를 건너뛴다
+    allow_modules = os.path.exists(mp) and json.load(open(mp, encoding="utf-8")).get("allow_modules", False)
     count = len([f for f in os.listdir(d) if re.fullmatch(r"p\d+\.md", f)])
     problems = {}
     issues = []
@@ -32,7 +35,7 @@ def check_set(n):
             continue
         md = open(mdp, encoding="utf-8").read()
         src = open(sol, encoding="utf-8").read()
-        if lang == "python" and BANNED_PY.search(src):
+        if lang == "python" and not allow_modules and BANNED_PY.search(src):
             issues.append(f"set{n} p{k}: banned construct in solution: {BANNED_PY.search(src).group(0).strip()}")
         if "## 시작 코드" not in md and lang != "python":
             issues.append(f"set{n} p{k}: '## 시작 코드' 절이 없음 (C/C++ 문제는 필수)")

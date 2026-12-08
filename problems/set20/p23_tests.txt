@@ -1,0 +1,14 @@
+Yes, you are right.
+No, you are wrong.
+=====
+Hello world
+This is Python
+=====
+banana is yellow
+this
+=====
+Hello
+World
+=====
+I am a boy
+He is a boy
