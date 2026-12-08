@@ -1,0 +1,11 @@
+b1 = bin(97)
+b2 = bin(98)
+a = int(b1, 2)
+b = int(b2, 2)
+ret = bin(a + b)
+
+print(b1)
+print(b2)
+print(a)
+print(b)
+print(ret)

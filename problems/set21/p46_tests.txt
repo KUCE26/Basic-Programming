@@ -1,0 +1,43 @@
+3
+gum book
+book coffee
+coffee juice
+=====
+16
+coffee cake
+laptop tv
+earphone cellphone
+cookie coffee
+cake book
+gum cookie
+key lighter
+shirt earphone
+book keyboard
+lighter gum
+house apart
+car house
+cellphone laptop
+keyboard bag
+bag shirt
+tv car
+=====
+2
+a b
+b c
+=====
+2
+b c
+a b
+=====
+4
+d e
+c d
+b c
+a b
+=====
+5
+sword shield
+bow sword
+staff bow
+shield cape
+cape hat
