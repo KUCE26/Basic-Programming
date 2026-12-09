@@ -1,0 +1,24 @@
+3
+cola zero cherry
+5
+cherry cola cherry pepper cola
+=====
+4
+mint grape lemon apple
+6
+grape grape mint lemon grape mint
+=====
+3
+a b c
+3
+c b a
+=====
+2
+cola zero
+3
+Cola ZERO pepper
+=====
+5
+abcdefghijklmnopqrs b c d e
+8
+b c c d d abcdefghijklmnopqrs e e
