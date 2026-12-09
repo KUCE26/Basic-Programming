@@ -80,10 +80,13 @@ def md_to_html(body):
             continue
         if re.match(r"^\d+\. ", line):
             items = []
+            first = int(line.split(".", 1)[0])
             while i < len(lines) and re.match(r"^\d+\. ", lines[i]):
                 items.append(f"<li>{inline(re.sub(r'^\d+\. ', '', lines[i]))}</li>")
                 i += 1
-            out.append("<ol>" + "".join(items) + "</ol>")
+            # 번호 목록 사이에 - 목록이 끼면 목록이 둘로 나뉘므로, 뒤 목록은 md 에 적힌 번호부터 이어서 센다
+            start = f' start="{first}"' if first != 1 else ""
+            out.append(f"<ol{start}>" + "".join(items) + "</ol>")
             continue
         if line.startswith("- "):
             items = []
@@ -181,8 +184,11 @@ def main():
     sets = []
     total_cases = 0
     dirs = sorted(int(x[3:]) for x in os.listdir(os.path.join(ROOT, "problems")) if re.fullmatch(r"set\d+", x))
+    metas = {n: set_meta(n) for n in dirs}
+    # meta.json 의 order 가 있으면 그 값으로, 없으면 세트 번호로 정렬 (C 모의고사 set22~24 를 기말 트랙 맨 앞에 두려고)
+    dirs.sort(key=lambda n: metas[n].get("order", n))
     for n in dirs:
-        meta = set_meta(n)
+        meta = metas[n]
         probs = [build_problem(n, k, meta) for k in range(1, meta["count"] + 1)]
         total_cases += sum(len(p["cases"]) for p in probs)
         sets.append({"n": n, "label": meta["label"], "title": meta["title"], "sub": meta["sub"], "lead": meta["lead"],
