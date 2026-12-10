@@ -1,0 +1,9 @@
+Ace 9
+=====
+Queen 100
+=====
+Joker 0
+=====
+Knave -3
+=====
+Hatter 55

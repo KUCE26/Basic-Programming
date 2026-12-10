@@ -1,0 +1,9 @@
+Alice 120
+=====
+Jabberwocky 64
+=====
+Tea 1
+=====
+Riddle 300
+=====
+Mirror 99
