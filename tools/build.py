@@ -56,6 +56,41 @@ def inline(text):
     return text
 
 
+LIST_RE = re.compile(r"^( *)(\d+\.|-) (.*)$")
+
+
+def render_list(lines, i):
+    """lines[i] 에서 시작하는 목록 하나를 HTML 로. 들여쓴 줄은 바로 위 항목에 딸린 것으로 본다:
+    들여쓴 `- `/`1. ` 은 그 항목 안의 하위 목록, 들여쓴 일반 글은 그 항목 안에서 줄을 바꿔 잇는 글."""
+    m = LIST_RE.match(lines[i])
+    indent = len(m.group(1))
+    ordered = m.group(2) != "-"
+    first = int(m.group(2)[:-1]) if ordered else 1
+    items = []
+    while i < len(lines):
+        m = LIST_RE.match(lines[i])
+        if not m or len(m.group(1)) != indent or (m.group(2) != "-") != ordered:
+            break
+        text, inner = m.group(3), []
+        i += 1
+        while i < len(lines) and lines[i].strip():
+            ind = len(lines[i]) - len(lines[i].lstrip(" "))
+            if ind <= indent:
+                break
+            if LIST_RE.match(lines[i]):
+                sub, i = render_list(lines, i)
+                inner.append(sub)
+            else:
+                inner.append(f"<div>{inline(lines[i].strip())}</div>")
+                i += 1
+        items.append(f"<li>{inline(text)}{''.join(inner)}</li>")
+    if ordered:
+        # 번호 목록 사이에 다른 블록이 끼어 목록이 나뉘면, 뒤 목록은 md 에 적힌 번호부터 이어서 센다
+        start = f' start="{first}"' if first != 1 else ""
+        return f"<ol{start}>" + "".join(items) + "</ol>", i
+    return "<ul>" + "".join(items) + "</ul>", i
+
+
 def md_to_html(body):
     """문제 md 본문(제목 아래) → HTML. 제목(##), 번호 목록, 코드 블록, 문단만 쓴다."""
     out = []
@@ -78,28 +113,15 @@ def md_to_html(body):
             out.append(f"<h3>{inline(line[3:].strip())}</h3>")
             i += 1
             continue
-        if re.match(r"^\d+\. ", line):
-            items = []
-            first = int(line.split(".", 1)[0])
-            while i < len(lines) and re.match(r"^\d+\. ", lines[i]):
-                items.append(f"<li>{inline(re.sub(r'^\d+\. ', '', lines[i]))}</li>")
-                i += 1
-            # 번호 목록 사이에 - 목록이 끼면 목록이 둘로 나뉘므로, 뒤 목록은 md 에 적힌 번호부터 이어서 센다
-            start = f' start="{first}"' if first != 1 else ""
-            out.append(f"<ol{start}>" + "".join(items) + "</ol>")
-            continue
-        if line.startswith("- "):
-            items = []
-            while i < len(lines) and lines[i].startswith("- "):
-                items.append(f"<li>{inline(lines[i][2:])}</li>")
-                i += 1
-            out.append("<ul>" + "".join(items) + "</ul>")
+        if LIST_RE.match(line):
+            block, i = render_list(lines, i)
+            out.append(block)
             continue
         if line.strip() == "":
             i += 1
             continue
         para = []
-        while i < len(lines) and lines[i].strip() and not lines[i].startswith(("## ", "```", "- ")) and not re.match(r"^\d+\. ", lines[i]):
+        while i < len(lines) and lines[i].strip() and not lines[i].startswith(("## ", "```")) and not LIST_RE.match(lines[i]):
             para.append(lines[i].strip())
             i += 1
         out.append(f"<p>{inline(' '.join(para))}</p>")
