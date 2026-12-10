@@ -1,0 +1,9 @@
+Alice 50
+=====
+Hatter 0
+=====
+Rabbit 90
+=====
+Cat 85
+=====
+Queen 33

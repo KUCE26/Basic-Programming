@@ -1,0 +1,19 @@
+Alice 90
+Rabbit 80
+Hatter 70
+=====
+Cat 0
+Duck 0
+Mouse 0
+=====
+A 100
+B 100
+C 100
+=====
+Queen 99
+King 50
+Knave 1
+=====
+Tea 10
+Cake 20
+Jam 31
