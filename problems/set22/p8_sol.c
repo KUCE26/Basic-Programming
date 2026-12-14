@@ -1,23 +1,20 @@
 #include <stdio.h>
 
-int main(void) {
-    long long n, a, b, next;
-    int count;
-
-    scanf("%lld", &n);
-    a = 0;
-    b = 1;
-    count = 0;
-    while (a < n) {
-        if (count > 0) {
-            printf(" ");
-        }
-        printf("%lld", a);
-        count++;
-        next = a + b;
-        a = b;
-        b = next;
+int fibonacci(int n) {
+    if (n == 1 || n == 2) {
+        return 1;
     }
-    printf("\n개수: %d\n", count);
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+int main(void) {
+    int n, i;
+
+    scanf("%d", &n);
+    for (i = 1; i <= n; i++) {
+        printf("%d ", fibonacci(i));
+    }
+    printf("\n");
+
     return 0;
 }

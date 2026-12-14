@@ -21,6 +21,21 @@
     });
     return changed;
   }
+  /* 2026-12-15: 모의고사 1회(set22) 문제를 쉬운 판으로 바꿨다. 예전 문제의 통과 기록·작성 코드가 새 문제에 남지 않게 한 번만 지운다 */
+  (function resetOldMock1() {
+    try {
+      var FLAG = 'bp.reset.s22.20261215';
+      if (window.localStorage.getItem(FLAG)) return;
+      [PKEY, CKEY].forEach(function (key) {
+        var raw = window.localStorage.getItem(key);
+        if (!raw) return;
+        var obj = JSON.parse(raw) || {};
+        for (var k = 1; k <= 10; k++) delete obj['s22q' + k];
+        window.localStorage.setItem(key, JSON.stringify(obj));
+      });
+      window.localStorage.setItem(FLAG, '1');
+    } catch (e) { /* 저장소를 못 쓰면 그대로 둔다 */ }
+  })();
   function write(key, slot, obj) {
     mem[slot] = obj;
     try { window.localStorage.setItem(key, JSON.stringify(obj)); } catch (e) { /* 저장 못 해도 화면은 그대로 */ }
