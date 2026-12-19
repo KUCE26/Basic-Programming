@@ -5,70 +5,130 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>기초프로그래밍 · 중간 · 기말 · 코딩테스트 준비</title>
   <meta name="description" content="고려대학교 기초프로그래밍 대비 — 중간고사(Python) 모의테스트, 기말고사(C) 난이도별 문제, 삼성 SW역량테스트(C++) 워밍업. 엘리스 실습 형식, 브라우저에서 바로 실행·자동 채점">
+  <meta name="theme-color" content="#72081f">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-  <link rel="stylesheet" href="assets/site.css?v=1797286609">
-  <link rel="stylesheet" href="assets/app.css?v=1797286609">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
-  <link rel="stylesheet" href="assets/book.css?v=1797286609">
-  <script defer src="assets/problems.js?v=1797286609"></script>
-  <script defer src="assets/common.js?v=1797286609"></script>
-  <script defer src="assets/index.js?v=1797286609"></script>
-  <script defer src="assets/spread.js?v=1797286609"></script>
+  <link rel="stylesheet" href="assets/dash.css?v=1797700424">
+  <link rel="stylesheet" href="assets/site.css?v=1797700424">
+  <script defer src="assets/problems.js?v=1797700424"></script>
+  <script defer src="assets/common.js?v=1797700424"></script>
+  <script defer src="assets/index.js?v=1797700424"></script>
 </head>
-<body class="bk-desk">
-  <header class="top bk-bar">
-    <nav class="bk-crumbs" aria-label="위치">
-      <a class="bk-home" href="/"><span class="bk-home-k">KUCE26 </span>서가</a>
-      <span class="bk-sep" aria-hidden="true">›</span>
-      <a class="brand" href="index.html" aria-current="page"><span><b>기초프로그래밍</b>목차</span></a>
-    </nav>
-    <nav class="top-links" aria-label="페이지">
-      <a href="practice.html?set=1">실습 시작</a>
-    </nav>
+<body class="bp-index">
+  <header class="dash-top">
+    <div class="dash-top-in">
+      <div class="brand-wrap">
+        <a class="brand" href="/">
+          <img src="assets/img/ku-emblem.png" width="180" height="240" alt="고려대학교 교표">
+          <span class="brand-text">
+            <span class="brand-name">KUCE26</span>
+            <span class="brand-sub">박주언 · 고려대학교 차세대통신학과</span>
+          </span>
+        </a>
+        <span class="top-badge">개인 학습 기록</span>
+      </div>
+      <nav class="top-nav" aria-label="메뉴">
+        <a href="index.html" aria-current="page">대시보드</a>
+        <a href="practice.html?set=1">실습</a>
+      </nav>
+      <a class="top-btn" href="/">← KUCE26 홈</a>
+    </div>
   </header>
 
-  <main class="bk-room">
-  <div class="bk-spread" data-book="bp">
-  <nav class="tracks bk-tabs" id="tracks" aria-label="준비 트랙">
-    <a href="index.html?track=mid" data-track="mid" data-level="4"><span class="tk">01</span><b>중간고사</b><small>Python · 2~8차시 · 끝</small></a>
-    <a href="index.html?track=final" data-track="final" data-level="3"><span class="tk">02</span><b>기말고사</b><small>C · 13차시~ · 진행 중</small></a>
-    <a href="index.html?track=ct" data-track="ct" data-level="1"><span class="tk">03</span><b>코딩테스트</b><small>C++ · 삼성 A형 · 겨울</small></a>
-  </nav>
-
-  <div class="bk-book">
-  <section class="hero bk-leaf bk-leaf-l bk-paper" aria-labelledby="h1">
-    <div class="bk-label"><span class="bk-label-num">01</span><span>실습</span></div>
-    <p class="eyebrow bk-eyebrow" id="eyebrow"></p>
-    <h1 class="bk-title" id="h1"></h1>
-    <p class="lead bk-desc" id="lead"></p>
-    <div class="facts bk-colophon" id="facts"></div>
-  </section>
-
-  <section class="bk-leaf bk-leaf-r bk-paper" aria-labelledby="toc-h">
-    <div class="bk-head"><h2 id="toc-h">목차</h2><span>CONTENTS</span></div>
-    <div class="setgrid" id="sets" data-bk-toc></div>
-    <div class="toolrow bk-leaf-foot">
-      <p class="toolnote">통과 기록과 작성 중인 코드는 <b>이 브라우저에만</b> 저장돼요. 다른 기기에서는 처음부터 시작해요.</p>
-      <div class="tools"><button class="tool" type="button" id="reset">기록 초기화</button></div>
+  <main class="dash-main">
+    <nav class="crumbs" aria-label="위치"><a href="/">KUCE26</a> &nbsp;›&nbsp; 공부 은행 &nbsp;›&nbsp; 기초프로그래밍</nav>
+    <h1 class="hero-title">기초프로그래밍 <span class="slash">//</span> PRACTICE</h1>
+    <p class="hero-lead">중간고사(Python) 모의테스트 · 기말고사(C) 난이도별 문제 · 삼성 SW역량테스트(C++) 워밍업을 브라우저에서 바로 풀고 채점해요.</p>
+    <div class="hero-rule" aria-hidden="true">
+      <svg width="92" height="16" viewBox="0 0 92 16" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M1 8h14c3 0 3-6 6-6s3 12 6 12 3-12 6-12 3 12 6 12 3-12 6-12 3 12 6 12 3-12 6-12 3 6 6 6h14"></path></svg>
     </div>
-  </section>
-  </div>
-  </div>
 
-  <article class="bk-sheet bk-paper" aria-labelledby="howto-h">
-    <div class="bk-runhead" data-book="bp" aria-hidden="true"><span><b>01</b>기초프로그래밍</span><span>일러두기</span></div>
-    <div class="wrap"><h2 class="bk-sheet-title" id="howto-h">일러두기</h2></div>
-    <section class="howto wrap" id="howto"></section>
-    <div class="bk-folio">
-      <footer class="foot" id="foot"></footer>
-      <nav class="bk-folio-nav" aria-label="쪽 이동"><a href="/">← 서가로</a><span class="bk-folio-no">01</span><a href="#tracks">목차로 ↑</a></nav>
+    <div class="cols">
+      <!-- 왼쪽: 사이트 소개 · 내 기록 -->
+      <div class="col col-l">
+        <section class="gold-card" aria-label="사이트 소개">
+          <i class="wire pr" aria-hidden="true"></i>
+          <div class="gc-head">
+            <span class="gc-title">기초프로그래밍</span>
+            <span class="gc-sub">공부 은행 01 · 실습 사이트</span>
+          </div>
+          <p>엘리스 실습과 같은 형식으로<br>브라우저에서 바로 풀고 채점해요</p>
+          <div class="pills"><span class="pill">Python</span><span class="pill">C</span><span class="pill">C++</span><span class="pill">자동 채점</span></div>
+        </section>
+        <h2 class="sec" id="rec-h">MY RECORD (내 기록)</h2>
+        <section class="panel log grow" aria-labelledby="rec-h">
+          <i class="wire pr" aria-hidden="true"></i>
+          <div class="kv-list" id="record"></div>
+          <div class="toolrow">
+            <p class="toolnote">통과 기록과 작성 중인 코드는 <b>이 브라우저에만</b> 저장돼요. 다른 기기에서는 처음부터 시작해요.</p>
+            <div class="tools"><button class="tool" type="button" id="reset">기록 초기화</button></div>
+          </div>
+        </section>
+        <section class="totals" aria-label="전체 규모">
+          <i class="wire pr b" aria-hidden="true"></i>
+          <div><span class="k">세트</span><span class="v" id="t-sets">–</span></div>
+          <div><span class="k">문제</span><span class="v" id="t-probs">–</span></div>
+          <div><span class="k">트랙</span><span class="v" id="t-tracks">–</span></div>
+        </section>
+      </div>
+
+      <!-- 가운데: 고른 트랙의 안내와 다음에 풀 문제 · 트랙 카드 -->
+      <div class="col col-c">
+        <i class="wire bus" aria-hidden="true"></i>
+        <h2 class="sec first" id="featured">FEATURED: <span id="h1" aria-live="polite"></span></h2>
+        <section class="panel grow hero" aria-labelledby="featured">
+          <i class="wire pl" aria-hidden="true"></i>
+          <i class="wire pr" aria-hidden="true"></i>
+          <div class="well text">
+            <noscript><p class="para">대시보드를 보려면 JavaScript를 켜 주세요.</p></noscript>
+            <p class="para lead" id="lead"></p>
+            <div class="view code" id="next" hidden></div>
+          </div>
+          <div class="panel-foot"><span>지시사항 • 코드 작성 • 실행 · 제출 • 테스트케이스 채점</span><a class="btn-link" id="go" href="practice.html?set=1">실습 열기 →</a></div>
+        </section>
+        <h2 class="sec" id="tracks-h">TRACKS (트랙)</h2>
+        <div class="pcards" id="track-cards" role="group" aria-labelledby="tracks-h">
+          <button class="pcard" type="button" data-track="mid" aria-pressed="false"><span class="tk" aria-hidden="true">1</span><span class="tt">중간고사</span><span class="st">Python · 2~8차시 · 끝</span><span class="st cnt" data-count="mid"></span></button>
+          <button class="pcard" type="button" data-track="final" aria-pressed="false"><span class="tk" aria-hidden="true">2</span><span class="tt">기말고사</span><span class="st">C · 13차시~ · 진행 중</span><span class="st cnt" data-count="final"></span></button>
+          <button class="pcard" type="button" data-track="ct" aria-pressed="false"><span class="tk" aria-hidden="true">3</span><span class="tt">코딩테스트</span><span class="st">C++ · 삼성 A형 · 겨울</span><span class="st cnt" data-count="ct"></span></button>
+        </div>
+      </div>
+
+      <!-- 오른쪽: 목차(트랙 탭 · 세트 줄) · 고른 트랙의 세부 -->
+      <div class="col col-r">
+        <i class="wire bus" aria-hidden="true"></i>
+        <h2 class="sec first tight" id="toc-h">CONTENTS (목차)</h2>
+        <div class="tabs note" id="tracks" role="group" aria-label="준비 트랙">
+          <span class="lbl">트랙</span>
+          <button class="tab" type="button" data-track="mid" aria-pressed="false">중간고사</button>
+          <button class="tab" type="button" data-track="final" aria-pressed="false">기말고사</button>
+          <button class="tab" type="button" data-track="ct" aria-pressed="false">코딩테스트</button>
+        </div>
+        <div class="rows">
+          <i class="wire pl" aria-hidden="true"></i>
+          <div class="rows" id="sets"></div>
+        </div>
+        <h2 class="sec" id="info-h"><span id="eyebrow"></span> (<span id="track-name"></span>)</h2>
+        <section class="side" aria-labelledby="info-h">
+          <i class="wire pl b" aria-hidden="true"></i>
+          <div class="kv-list facts" id="facts"></div>
+        </section>
+      </div>
+
+      <!-- 아래: 일러두기 (넓은 화면에서는 왼쪽 · 가운데 기둥 아래, 좁은 화면에서는 목차 다음) -->
+      <div class="col col-g">
+        <h2 class="sec" id="howto-h">GUIDE (일러두기)</h2>
+        <section class="howto" id="howto" aria-labelledby="howto-h"></section>
+      </div>
     </div>
-  </article>
+
+    <footer class="foot" id="foot"></footer>
+    <nav class="foot-nav" aria-label="쪽 이동"><a href="/">← KUCE26 홈</a><a href="#toc-h">목차로 ↑</a></nav>
   </main>
 </body>
 </html>
