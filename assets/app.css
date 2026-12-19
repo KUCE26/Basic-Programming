@@ -149,7 +149,6 @@
   :root { --ed-h: 46vh; }
   .q-body { font-size: 14.5px; }
   .q-body pre, .console, .stdin, .sol pre { font-size: 13px; }
-  .editor { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pystat .dot { animation: none; }
