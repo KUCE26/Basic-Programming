@@ -48,15 +48,19 @@
     document.querySelector('.ed-head .file').innerHTML = '<i aria-hidden="true"></i>' + CE[LANG].file;
     document.getElementById('in-note-fn').textContent = LANG === 'c' ? 'scanf()·getchar()·fgets()' : 'cin·getline()';
   }
-  var sub = document.querySelector('.brand span');
-  if (sub) sub.innerHTML = '<b>기초프로그래밍</b>' + esc(TR.name) + ' 준비';
-  var dash = document.querySelector('.top-links a[href="index.html"]');
-  if (dash) dash.href = 'index.html?track=' + TRACK;
+  var sub = document.getElementById('crumb-track');
+  if (sub) sub.textContent = TR.name + ' 준비';
+  var dash = document.querySelectorAll('a[href="index.html"]');   // 머리띠 메뉴 · 위치 줄 · 꼬리말의 대시보드 링크를 지금 트랙으로
+  for (var di = 0; di < dash.length; di++) dash[di].href = 'index.html?track=' + TRACK;
+  var here = document.querySelector('.top-nav a[aria-current="page"]');   // 머리띠의 「실습」은 지금 보는 문제로
+  if (here) here.href = 'practice.html?set=' + setNo + '&q=' + qNo;
+  document.getElementById('set-title').textContent = S.title;
+  document.getElementById('set-name').textContent = S.title;
   (function () {   // 세트 탭: 같은 트랙의 세트만
     var box = document.getElementById('set-tabs'), h = '';
     D.sets.forEach(function (set) {
       if ((set.track || 'mid') !== TRACK) return;
-      h += '<a href="practice.html?set=' + set.n + '" data-set="' + set.n + '"' + (set.outside ? ' class="outside"' : '') + '>' + esc(set.label) + '<small></small></a>';
+      h += '<a class="tab' + (set.outside ? ' outside' : '') + '" href="practice.html?set=' + set.n + '" data-set="' + set.n + '">' + esc(set.label) + '</a>';
     });
     box.innerHTML = h;
   })();
@@ -89,8 +93,9 @@
     var html = '';
     S.problems.forEach(function (q) {
       var st = statusOf(q);
-      html += '<a href="practice.html?set=' + setNo + '&q=' + q.no + '" class="' + st + '"' + (q.no === qNo ? ' aria-current="page"' : '') +
-        ' title="' + esc(q.no + '. ' + q.title) + '">' + q.no + '</a>';
+      html += '<a href="practice.html?set=' + setNo + '&q=' + q.no + '" class="row ' + st + '"' + (q.no === qNo ? ' aria-current="page"' : '') + '>' +
+        '<span class="tx"><span class="tt">' + esc(q.title) + '</span><span class="st">' + esc(q.slot) + (st === 'ok' ? ' · 통과 ✓' : st === 'retry' ? ' · 다시 풀기' : '') + '</span></span>' +
+        '<span class="no">' + (q.no < 10 ? '0' : '') + q.no + '</span></a>';
     });
     document.getElementById('qnums').innerHTML = html;
     var st = BP.setStats(S, progress);
@@ -110,14 +115,18 @@
     else { el.className = 'state retry'; el.textContent = '다시 풀기 ' + r.passed + '/' + r.total; }
   }
   renderTabs(); renderNums(); renderState();
+  (function () {
+    var list = document.getElementById('qnums'), cur = list.querySelector('[aria-current="page"]');
+    if (cur) list.scrollTop = cur.offsetTop - (list.clientHeight - cur.offsetHeight) / 2;
+  })();
 
   /* ── 문제 본문 ── */
   document.getElementById('q-no').textContent = qNo;
   document.getElementById('q-title').textContent = Q.title;
   document.getElementById('q-slot').textContent = Q.slot;
   document.getElementById('q-lesson').textContent = '엘리스 ' + Q.lesson;
-  if (S.outside) { var ob = document.createElement('span'); ob.className = 'tag warn'; ob.textContent = '중간고사 범위 밖'; document.getElementById('q-lesson').after(ob); }
-  if (S.level) { var lv = document.createElement('span'); lv.className = 'tag lv'; lv.textContent = 'Lv' + S.level; document.getElementById('q-slot').before(lv); }
+  if (S.outside) { var ob = document.createElement('span'); ob.className = 'pill tag warn'; ob.textContent = '중간고사 범위 밖'; document.getElementById('q-lesson').after(ob); }
+  if (S.level) { var lv = document.createElement('span'); lv.className = 'pill tag lv'; lv.textContent = 'Lv' + S.level; document.getElementById('q-slot').before(lv); }
   (function () {
     var h = Q.story + '<h3>지시사항</h3>' + Q.instructions;
     Q.examples.forEach(function (ex, i) {
@@ -138,8 +147,8 @@
   if (window.ace) {
     ace.config.set('basePath', 'https://cdnjs.cloudflare.com/ajax/libs/ace/1.36.2/');
     editor = ace.edit('editor', {
-      mode: LANG === 'python' ? 'ace/mode/python' : CE[LANG].mode, theme: 'ace/theme/dawn',
-      fontSize: 14, tabSize: 4, useSoftTabs: true, showPrintMargin: false, wrap: true,
+      mode: LANG === 'python' ? 'ace/mode/python' : CE[LANG].mode, theme: 'ace/theme/tomorrow_night',
+      fontSize: 13, tabSize: 4, useSoftTabs: true, showPrintMargin: false, wrap: true,
       highlightActiveLine: true, displayIndentGuides: true
     });
     editor.session.setValue(startCode, -1);
