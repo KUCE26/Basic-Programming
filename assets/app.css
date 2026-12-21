@@ -47,7 +47,7 @@
 .editor { height: var(--ed-h); font-family: var(--mono); font-size: 13px; }
 /* Ace 어두운 테마(tomorrow_night) 위에 바탕 · 줄 번호 칸만 이 양식의 토큰으로 맞춰요 */
 .pane-ed .editor.ace_editor { background: var(--well-2); color: var(--ink-2); }
-.pane-ed .editor .ace_gutter { background: var(--well); color: var(--line-3); }
+.pane-ed .editor .ace_gutter { background: var(--well); color: var(--ink-4); }
 .pane-ed .editor .ace_gutter-active-line, .pane-ed .editor .ace_marker-layer .ace_active-line { background: var(--tile); }
 .pane-ed .editor .ace_cursor { color: var(--gold-hi); }
 /* Ace 를 못 불러왔을 때 대신 쓰는 글상자 */
