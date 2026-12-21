@@ -10,10 +10,10 @@
   --bad: #ffa598;
   --bad-wash: rgba(255, 165, 152, .14);
   --busy: #8fbbe8;
-  /* 채점 상태 — 크림색 목차 줄 위 */
-  --cream-ok: #23633c;
-  --cream-retry: #8a4f00;
-  --cream-track: rgba(38, 32, 26, .16);
+  /* 채점 상태 — 목차 줄 위(정본 v4부터 어두운 줄) */
+  --cream-ok: #8fd9a8;
+  --cream-retry: #f0c674;
+  --cream-track: rgba(255, 255, 255, .12);
 }
 
 /* ── 두 쪽 공통 ── */
