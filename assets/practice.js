@@ -1,5 +1,5 @@
 /* 실습 페이지: practice.html?set=N&q=K
-   - 문제 데이터: assets/problems.js (tools/build.py 가 problems/ 에서 생성). 세트마다 track(mid·final·ct) 과 lang(python·c·cpp) 이 있어요.
+   - 문제 데이터: assets/problems.js (tools/build.py 가 problems/ 에서 생성). 세트마다 track(mid·final) 과 lang(python·c) 이 있어요.
    - Python 실행: Pyodide(CPython 3.12 WebAssembly)를 Web Worker 안에서 돌려요. 무한 반복이면 5초 뒤 worker 를 끊고 다시 띄워요.
    - C/C++ 실행: 브라우저에서 컴파일할 수 없어서 Compiler Explorer(godbolt.org) 공개 API 로 gcc/g++ 컴파일·실행 결과를 받아요. 실행마다 2~4초.
    - 채점 규칙은 check.py 와 같아요: 줄 끝 공백과 맨 끝 빈 줄은 무시, 그 외는 글자 하나까지 같아야 통과. */

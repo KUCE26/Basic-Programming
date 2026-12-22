@@ -22,12 +22,12 @@ SET_INFO = {
     4: ("D", "D세트", "택시 요금부터 최솟값 직접 구하기까지", "FizzBuzz 변형, 두 번째로 큰 값 등 반복문 응용이 많은 세트"),
     5: ("E", "E세트", "피자 나누기부터 리스트 변환기까지", "구구단 표·더치페이 등 출력 형식 맞추기와 함수 심화가 중심인 세트"),
 }
-# 6번 이후 세트(엘리스 과제·연습, 기말 C 세트, 코테 C++ 세트)는 problems/setN/meta.json 에 있다.
-#   label·title·sub·lead·slots·scored·outside 에 더해 track(mid·final·ct)·lang(python·c·cpp)·level 을 둔다.
+# 6번 이후 세트(엘리스 과제·연습, 기말 C 세트)는 problems/setN/meta.json 에 있다.
+#   label·title·sub·lead·slots·scored·outside 에 더해 track(mid·final)·lang(python·c)·level 을 둔다.
+# 12번과 101번부터는 SW 테스트 준비 사이트(SW-Test)가 쓰는 번호라 여기서 쓰지 않는다 (기록 저장 이름을 함께 씀).
 TRACKS = {
     "mid":   {"name": "중간고사", "lang": "python", "lead": "Python · 엘리스 2~8차시"},
     "final": {"name": "기말고사", "lang": "c",      "lead": "C · 엘리스 13차시~"},
-    "ct":    {"name": "코딩테스트", "lang": "cpp",  "lead": "C++ · 삼성 SW역량테스트 A형"},
 }
 
 SLOTS = ["입출력·산술", "포맷팅·형 변환", "리스트", "딕셔너리", "문자열", "조건문", "for 반복", "while·break", "함수", "함수 심화"]
