@@ -52,9 +52,13 @@
     saveProgress: function (p) { write(PKEY, 'p', p); },
     loadCode: function () { return read(CKEY, 'c'); },
     saveCode: function (c) { write(CKEY, 'c', c); },
+    /* SW 테스트 준비 사이트(/SW-Test/)가 같은 저장 이름을 써요. 그 사이트 기록(세트 12 · 101번부터)은 남기고 지워요 */
     resetAll: function () {
-      write(PKEY, 'p', {}); write(CKEY, 'c', {});
-      try { window.localStorage.removeItem(PKEY); window.localStorage.removeItem(CKEY); } catch (e) { /* 무시 */ }
+      [[PKEY, 'p'], [CKEY, 'c']].forEach(function (k) {
+        var old = read(k[0], k[1]), keep = {};
+        Object.keys(old).forEach(function (id) { if (/^s(12|1\d\d)q/.test(id)) keep[id] = old[id]; });
+        write(k[0], k[1], keep);
+      });
     },
     escapeHtml: escapeHtml,
     /* 옛 문제 id → 새 문제 id (실습 화면이 옛 세트 주소를 옮길 때 씀) */
